@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="web.ListView.Buttons" t-inherit-mode="extension">
+        <xpath expr="//div[contains(@class, 'o_list_buttons')]" position="inside">
+           <button t-if="isPartner"
+                   type="button"
+                   class="btn btn-secondary ms-2"
+                   t-on-click="openFilterWidget">
+                <i class="fa fa-filter me-1"/> Filter
+            </button> 
+        </xpath>
+    </t>
+</templates>

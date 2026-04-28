@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="custom.filter.dialog">
+        <div class="modal fade show d-block" tabindex="-1">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h4 class="modal-title">Partner Filter</h4>
+                    </div>
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label">Name</label>
+                            <input type="text"
+                                   class="form-control"
+                                   t-model="state.name"/>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Categories</label>
+                            <select class="form-select"
+                                    t-model="state.category_id">
+                                <option value="all">All Categories</option>
+                                <t t-foreach="state.selectionOptions" t-as="cat" t-key="cat.id">
+                                    <option t-att-value="cat.id">
+                                        <t t-esc="cat.name"/>
+                                    </option>
+                                </t>
+                            </select>
+                        </div>
+                        <!-- <div class="mb-3">
+                            <label class="form-label">Start Date</label>
+                            <input type="date"
+                                   class="form-control"
+                                   t-model="state.date_from"/>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">End Date</label>
+                            <input type="date"
+                                   class="form-control"
+                                   t-model="state.date_to"/>
+                        </div> -->
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary me-2"
+                                t-on-click="cancel">
+                            Cancel
+                        </button>
+                        <button class="btn btn-primary"
+                                t-on-click="confirm">
+                            Apply
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

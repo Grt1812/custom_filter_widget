@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="partner_tree_custom_filter" model="ir.ui.view">
+        <field name="name">res.partner.tree.inherit.custom.filter</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="attributes">
+                    <attribute name="js_class">custom_filter</attribute>
+            </xpath>
+        </field>
+    </record>    
+</odoo>
